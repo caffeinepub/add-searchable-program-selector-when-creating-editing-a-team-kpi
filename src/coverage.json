@@ -1,0 +1,57 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T18:02:37.176Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 0,
+    "items": [
+      {
+        "id": "REQ-2",
+        "summary": "Restore the application codebase to match Version 7 exactly (frontend and backend), replacing the currently active Version 9 behavior/UI.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/LoginPage.tsx",
+          "frontend/src/pages/Dashboard.tsx",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/hooks/useActor.ts",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/backend.d.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Publish (deploy) the restored Version 7 build so that Version 7 becomes the live/active version.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/config.ts",
+          "frontend/src/main.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Ensure the Version 7 publish process does not wipe existing canister state; perform a state-preserving upgrade and add/adjust migration logic only if required for compatibility when downgrading to Version 7.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-implementation-plan.json",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "build_request",
+  "title": "Rollback application to Version 7 (exactly as before) and publish",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "text": "Restore the application codebase to match Version 7 exactly (frontend and backend), replacing the currently active Version 9 behavior/UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Mengembalikan aplikasi ke versi 7 persis seperti dulu, lalu mempublikasikannya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When running locally (or in preview), the app’s user flows and UI match Version 7 (no Version 9-only screens/behaviors remain).",
+        "No Version 9-only components/features are present in the built frontend bundle.",
+        "Backend candid interface and frontend actor calls are consistent with the Version 7 API expectations (no runtime method-not-found errors in the UI)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Publish (deploy) the restored Version 7 build so that Version 7 becomes the live/active version.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Mengembalikan aplikasi ke versi 7 persis seperti dulu, lalu mempublikasikannya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After deployment, the live URL serves the Version 7 UI.",
+        "Login via Internet Identity works as it did in Version 7.",
+        "Core sections present in Version 7 (e.g., dashboard and management sections) load without client errors."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Ensure the Version 7 publish process does not wipe existing canister state; perform a state-preserving upgrade and add/adjust migration logic only if required for compatibility when downgrading to Version 7.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Mengembalikan aplikasi ke versi 7 persis seperti dulu, lalu mempublikasikannya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Deploying/publishing Version 7 does not result in empty/missing persisted data (e.g., Units/Employees/Programs/KPIs remain present if they existed pre-deploy).",
+        "If a downgrade requires state transformation, a conditional migration is implemented using the project’s migration policy, and the canister remains upgrade-compatible (no reinstall/reset)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (add backend/migration.mo only if needed for state compatibility).",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing new features beyond what existed in Version 7.",
+    "Redesigning the UI/UX; the goal is fidelity to Version 7, not improvement.",
+    "Adding third-party services or external databases."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

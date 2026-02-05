@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Project fokus bertambah: selain searchable Program selector di dialog KPI dan investigasi data backend ter-reset setelah update, pengguna meminta rollback aplikasi ke versi 7 persis seperti dulu lalu mempublikasikannya (downgrade dari versi 9).",
+  "architectural_notes": [
+    "Investigasi dan ubah mekanisme deployment backend agar tidak melakukan reinstall/reset canister; pastikan upgrade path/migrasi state menjaga data persisten.",
+    "Pertimbangkan menambahkan prosedur/mekanisme rollback rilis (mis. memilih versi rilis sebelumnya) yang aman dan terdokumentasi untuk mengurangi risiko data/reset saat deploy."
+  ],
+  "known_issues": [
+    "Dropdown pemilihan program saat menambahkan KPI terkadang tidak menampilkan semua program yang telah dibuat.",
+    "Setelah update terakhir, seluruh data backend versi live (Program/KPI/Unit/Karyawan) tampil kosong total, mengindikasikan backend/canister ter-reset saat build/deploy."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-in-the-team-kpi-create-edit-dialog-replace-the-current-program-dropdown-with-a-searchable-selector-so-users-can-type-to-filter-and-find-any-existing-program-even-when-the-list-is-long",
+      "title": "In the Team KPI create/edit dialog, replace the current Program dropdown with a searchable selector so users can type to filter and find any existing Program even when the list is long.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Saat menambahkan KPI, tambahkan menu/kolom pencarian program agar pengguna bisa menemukan program ketika dropdown tidak menampilkan semua program yang sudah dibuat.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Perbaiki isu data backend ter-reset setelah update: pastikan proses deploy menggunakan upgrade/migrasi yang mempertahankan state (Program/KPI/Unit/Karyawan tidak hilang) dan tambahkan langkah pencegahan agar update berikutnya tidak mengosongkan data.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Rollback/downgrade aplikasi ke versi 7 persis seperti dulu dan publikasikan (menggantikan versi 9 yang aktif) untuk memulihkan kondisi sebelumnya.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Restore the application codebase to match Version 7 exactly (frontend and backend), replacing the currently active Version 9 behavior/UI.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Publish (deploy) the restored Version 7 build so that Version 7 becomes the live/active version.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Ensure the Version 7 publish process does not wipe existing canister state; perform a state-preserving upgrade and add/adjust migration logic only if required for compatibility when downgrading to Version 7.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Add searchable Program selector when creating/editing a Team KPI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

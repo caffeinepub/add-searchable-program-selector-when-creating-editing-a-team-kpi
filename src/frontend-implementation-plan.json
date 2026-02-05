@@ -1,0 +1,79 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend rollback to Version 7 behavior/UI and prepare for Version 7 publish",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Restore frontend to match Version 7 UI and user flows exactly, removing Version 9-only behavior and ensuring actor calls align with the Version 7 API.",
+      "acceptanceCriteria": [
+        "When running locally (or in preview), the app’s user flows and UI match Version 7 (no Version 9-only screens/behaviors remain).",
+        "No Version 9-only components/features are present in the built frontend bundle.",
+        "Backend candid interface and frontend actor calls are consistent with the Version 7 API expectations (no runtime method-not-found errors in the UI)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Revert the auth-gating, profile setup enforcement, and root rendering flow to the Version 7 behavior; remove any Version 9-only conditional screens/flows while preserving Internet Identity gating as in Version 7. Use the authorization component’s frontend guidance (Internet Identity, profile checks, query cache clearing on logout) to ensure Version 7-compatible login/profile behavior; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "modify",
+          "description": "Restore the Version 7 login screen layout/content and remove Version 9-only visuals/feature callouts; ensure all user-facing text is English per constraints. Keep Internet Identity login wired through the existing auth hook per the authorization component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Revert dashboard navigation, tab structure, and section availability to match Version 7 exactly (including which sections exist and their labels in English); remove any Version 9-only sections/tabs and ensure there are no orphaned UI routes/entries."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Restore Version 7 header layout and user menu behavior; ensure logout clears cached app data (React Query cache) and user-facing labels are English. Keep authorization-related behaviors consistent with the authorization component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Align actor creation/initialization and identity switching behavior with Version 7 expectations to prevent runtime method-not-found errors and stale cached data. Ensure the authorization initialization and cache invalidation patterns match the authorization component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Reconcile React Query hooks and actor method usage with the Version 7 backend API expectations (add/remove/adjust hooks so no UI path calls methods that do not exist in Version 7). Ensure profile/role fetching and unauthorized handling follow the authorization component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Update the frontend type surface (actor interface/types) to match the Version 7 candid expectations so frontend compilation and runtime calls are consistent with Version 7 (no missing method signatures referenced by the UI)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Ensure the restored Version 7 frontend is buildable and publish-ready, with Internet Identity login and core dashboard/management sections working as in Version 7.",
+      "acceptanceCriteria": [
+        "After deployment, the live URL serves the Version 7 UI.",
+        "Login via Internet Identity works as it did in Version 7.",
+        "Core sections present in Version 7 (e.g., dashboard and management sections) load without client errors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/config.ts",
+          "operation": "modify",
+          "description": "Ensure production/preview configuration used by the frontend for canister connectivity and Internet Identity provider values matches the Version 7 deployment expectations (so the deployed build points to the correct backend and II configuration)."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Confirm the app bootstrap/wrappers (InternetIdentityProvider, QueryClientProvider) match Version 7 initialization semantics for deployment (no Version 9-only providers, guards, or side effects). Use the authorization component’s frontend guidance for provider-driven auth initialization; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Revert any Version 9-only theme/styling changes that alter Version 7 visual fidelity, while keeping styling within allowed mutable files; ensure any user-facing text elsewhere remains English (do not modify immutable ui component files)."
+        }
+      ]
+    }
+  ]
+}

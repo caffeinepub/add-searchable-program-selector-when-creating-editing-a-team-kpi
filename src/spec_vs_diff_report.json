@@ -1,0 +1,52 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T18:02:37.173Z",
+  "summary": "The diff only updates project_state.json metadata; no frontend/backend rollback to Version 7, no deployment changes, and no state-preserving upgrade/migration logic are implemented.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Restore the application codebase to match Version 7 exactly (frontend and backend), replacing the currently active Version 9 behavior/UI.",
+      "reason": "No application source files (frontend/backend) were modified—only project_state.json was updated, so there is no evidence of restoring Version 7 UI/behavior or API consistency.",
+      "evidence": [
+        "project_state.json"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Publish (deploy) the restored Version 7 build so that Version 7 becomes the live/active version.",
+      "reason": "No deployment/configuration files or scripts were changed; the diff contains no evidence of publishing/deploying Version 7.",
+      "evidence": [
+        "project_state.json"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Ensure the Version 7 publish process does not wipe existing canister state; perform a state-preserving upgrade and add/adjust migration logic only if required for compatibility when downgrading to Version 7.",
+      "reason": "No backend Motoko code (e.g., backend/main.mo) or migration logic was added/modified, and no deploy/upgrade procedure changes are shown; only project_state.json was updated.",
+      "evidence": [
+        "project_state.json"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Project metadata includes Indonesian user-facing summaries/notes despite the requirement to use English for user-facing text.",
+      "reason": "The diff adds/keeps Indonesian text in summary/new_feature_requests/architectural_notes/known_issues, which is not requested and may violate the constraint if surfaced to users.",
+      "evidence": [
+        "project_state.json"
+      ]
+    },
+    {
+      "description": "References to a searchable Program selector feature (REQ-1) in existing_features, unrelated to the rollback-to-Version-7 requirements.",
+      "reason": "BuildRequest focuses on REQ-2/3/4 (rollback/publish/state preservation). The diff retains or emphasizes a separate feature not requested in this task.",
+      "evidence": [
+        "project_state.json"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "project_state.json"
+  ]
+}

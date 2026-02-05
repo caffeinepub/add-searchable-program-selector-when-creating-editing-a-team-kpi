@@ -1,2 +1,3 @@
-# add-searchable-program-selector-when-creating-editing-a-team-kpi
-Exported from Caffeine project: Add searchable Program selector when creating/editing a Team KPI
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
